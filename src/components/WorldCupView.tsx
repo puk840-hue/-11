@@ -24,17 +24,17 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
     setWinners([]);
     setCurrentPairIndex(0);
     
-    // Get a larger pool to pick 16
+    // Get a larger pool
     const data = await getRecommendedAircraft();
-    // Shuffle and pick 16
-    const shuffled = [...data].sort(() => Math.random() - 0.5).slice(0, 16);
     
-    // If we don't have enough from one call, repeat or use what we have (pad if necessary)
-    // For now, let's assume we get enough or adjust round size
-    const finalSize = shuffled.length >= 16 ? 16 : (shuffled.length >= 8 ? 8 : (shuffled.length >= 4 ? 4 : 2));
+    // Shuffle all available data
+    const shuffled = [...data].sort(() => Math.random() - 0.5);
     
-    setCandidates(shuffled.slice(0, finalSize));
-    setRound(finalSize);
+    // Force 16 candidates for 16-round tournament
+    // If data is less than 16, it's already handled by the service providing fallback, 
+    // but we ensure we take exactly 16 here.
+    setCandidates(shuffled.slice(0, 16));
+    setRound(16);
     setIsLoading(false);
   };
 
