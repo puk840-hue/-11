@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Aircraft } from './types';
 import { searchAircraft, getRecommendedAircraft } from './services/aircraftService';
+import { WorldCupView } from './components/WorldCupView';
 
 const specTranslations: Record<string, string> = {
   engineType: '엔진 형식',
@@ -44,15 +45,26 @@ export default function App() {
   const [showComparison, setShowComparison] = useState(false);
   const [activeTab, setActiveTab] = useState<'details' | 'specs' | 'history'>('details');
 
-  const handleGoHome = async () => {
+    const handleGoHome = async () => {
     setSelectedAircraft(null);
     setShowComparison(false);
+    setShowWorldCup(false);
     setQuery('');
     setIsLoading(true);
     const data = await getRecommendedAircraft();
     setResults(data);
     setIsLoading(false);
   };
+
+  const [showWorldCup, setShowWorldCup] = useState(false);
+  const [worldCupWinners, setWorldCupWinners] = useState<Aircraft[]>(() => {
+    const saved = localStorage.getItem('aeropedia_winners');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('aeropedia_winners', JSON.stringify(worldCupWinners));
+  }, [worldCupWinners]);
 
   useEffect(() => {
     handleGoHome();
@@ -127,16 +139,16 @@ export default function App() {
               백과사전
             </button>
             <button 
-              onClick={() => setShowComparison(true)}
-              className={showComparison ? "text-cyan-400 border-b-2 border-cyan-400 pb-1" : "text-slate-400 hover:text-white"}
+              onClick={() => { setShowComparison(true); setShowWorldCup(false); setSelectedAircraft(null); }}
+              className={showComparison ? "text-cyan-400 border-b-2 border-cyan-400 pb-1" : "text-slate-400 hover:text-white transition-colors"}
             >
               기체 비교
             </button>
             <button 
-              onClick={handleGoHome}
-              className="text-slate-400 hover:text-white transition-colors"
+              onClick={() => { setShowWorldCup(true); setShowComparison(false); setSelectedAircraft(null); }}
+              className={showWorldCup ? "text-cyan-400 border-b-2 border-cyan-400 pb-1" : "text-slate-400 hover:text-white transition-colors"}
             >
-              항공 함대
+              이상형 월드컵
             </button>
           </div>
           
@@ -235,6 +247,11 @@ export default function App() {
               </div>
             )}
           </div>
+        ) : showWorldCup ? (
+          <WorldCupView 
+            archive={worldCupWinners} 
+            onWin={(winner) => setWorldCupWinners(prev => [winner, ...prev])} 
+          />
         ) : showComparison ? (
           <div className="space-y-8">
             <header className="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -473,9 +490,7 @@ export default function App() {
                     <ArrowLeftRight className="w-4 h-4" />
                     {compareList.some(a => a.id === selectedAircraft.id) ? '비교 해제' : '비교 시스템 등록'}
                   </button>
-                  <button className="h-14 font-black uppercase tracking-widest text-xs text-slate-400 border border-slate-800 hover:bg-white/5 rounded-lg transition-all">
-                    기술 도면 다운로드 (PDF)
-                  </button>
+
                 </div>
               </aside>
             </div>
