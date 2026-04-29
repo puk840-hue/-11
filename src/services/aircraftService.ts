@@ -290,20 +290,26 @@ export async function getAircraftDetails(id: string): Promise<Aircraft | null> {
 }
 
 export async function getRecommendedAircraft(): Promise<Aircraft[]> {
+  const shuffle = (array: Aircraft[]) => [...array].sort(() => Math.random() - 0.5);
+
   if (!RAPIDAPI_KEY || RAPIDAPI_KEY === "") {
-    return MOCK_FALLBACK;
+    return shuffle(MOCK_FALLBACK).slice(0, 10);
   }
 
   // 더 풍부한 초기 목록을 위해 다양한 대표 모델 쿼리
-  const queries = ["F-35", "747", "A380", "Spitfire", "F-22", "Cessna", "A320", "P-51"];
+  const queries = ["F-35", "747", "A380", "Spitfire", "F-22", "Cessna", "A320", "P-51", "F-15", "787", "A350", "Concorde"];
   try {
     const results = await Promise.all(queries.map(q => searchAircraft(q)));
     const flat = results.flat();
     
-    // 중복 제거 및 최대 10~12개 추출
-    const unique = Array.from(new Map(flat.map(item => [item.id, item])).values());
-    return unique.slice(0, 12);
+    // 중복 제거
+    const uniqueMap = new Map();
+    flat.forEach(item => uniqueMap.set(item.id, item));
+    const unique = Array.from(uniqueMap.values());
+    
+    // 무작위로 섞은 후 최대 10개 추출
+    return shuffle(unique).slice(0, 10);
   } catch (error) {
-    return MOCK_FALLBACK;
+    return shuffle(MOCK_FALLBACK).slice(0, 10);
   }
 }
