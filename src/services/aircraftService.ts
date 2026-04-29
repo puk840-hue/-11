@@ -220,16 +220,279 @@ const MOCK_FALLBACK: Aircraft[] = [
     description: "탄소 복합재를 사용하여 효율성을 극대화한 보잉의 최신 여객기입니다.",
     history: "쾌적한 기내 환경과 높은 연료 효율로 장거리 노선의 혁명을 가져왔습니다.",
     variants: ["787-8", "787-9", "787-10"]
+  },
+  {
+    id: "airbus-a350",
+    name: "A350-900",
+    manufacturer: "Airbus",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "현역",
+    statusKo: "상업 운항 중",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "84000 lb-ft",
+      maxSpeed: "500 knots",
+      cruiseSpeed: "488 knots",
+      ceiling: "43100 ft",
+      takeoffRun: "8500 ft",
+      landingRoll: "정보 없음",
+      grossWeight: "617000 lbs",
+      emptyWeight: "254000 lbs",
+      length: "219 ft",
+      height: "56 ft",
+      wingspan: "212 ft",
+      range: "8100 nm",
+    },
+    description: "에어버스의 최신 중대형 광동체 여객기입니다.",
+    history: "787과 경쟁하기 위해 개발되었으며, 날개 끝의 독특한 윙렛이 특징입니다.",
+    variants: ["A350-900", "A350-1000"]
+  },
+  {
+    id: "lockheed-sr71",
+    name: "SR-71 Blackbird",
+    manufacturer: "Lockheed",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "퇴역",
+    statusKo: "박물관 전시",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "34000 lb-ft",
+      maxSpeed: "1900 knots",
+      cruiseSpeed: "1700 knots",
+      ceiling: "85000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "170000 lbs",
+      emptyWeight: "67500 lbs",
+      length: "107.4 ft",
+      height: "18.5 ft",
+      wingspan: "55.6 ft",
+      range: "2900 nm",
+    },
+    description: "인류 역사상 가장 빠른 공기 흡입식 유인 항공기입니다.",
+    history: "냉전 시대 고고도 정찰 업무를 수행했으며, 미사일보다 빠른 속도로 유명합니다.",
+    variants: ["SR-71A", "SR-71B"]
+  },
+  {
+    id: "boeing-b2",
+    name: "B-2 Spirit",
+    manufacturer: "Northrop Grumman",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "현역",
+    statusKo: "운용 중",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "17300 lb-ft",
+      maxSpeed: "550 knots",
+      cruiseSpeed: "487 knots",
+      ceiling: "50000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "336500 lbs",
+      emptyWeight: "158000 lbs",
+      length: "69 ft",
+      height: "17 ft",
+      wingspan: "172 ft",
+      range: "6000 nm",
+    },
+    description: "전 가오리 형태의 스텔스 전략 폭격기입니다.",
+    history: "엄청난 가격과 스텔스 성능으로 '보이지 않는 사신'이라는 별명을 가지고 있습니다.",
+    variants: ["Block 10", "Block 20", "Block 30"]
+  },
+  {
+    id: "mig-21",
+    name: "MiG-21 Fishbed",
+    manufacturer: "Mikoyan-Gurevich",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "일부 국가 현역",
+    statusKo: "운용 중",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "15650 lb-ft",
+      maxSpeed: "1200 knots",
+      cruiseSpeed: "500 knots",
+      ceiling: "57000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "19000 lbs",
+      emptyWeight: "12800 lbs",
+      length: "48.2 ft",
+      height: "13.5 ft",
+      wingspan: "23.5 ft",
+      range: "650 nm",
+    },
+    description: "역사상 가장 많이 생산된 초음속 전투기입니다.",
+    history: "냉전 시기 동구권의 주력 전투기로 수많은 개량형이 존재합니다.",
+    variants: ["MiG-21F", "MiG-21PF", "MiG-21bis"]
+  },
+  {
+    id: "boeing-f18",
+    name: "F/A-18 Super Hornet",
+    manufacturer: "Boeing",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "현역",
+    statusKo: "운용 중",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "22000 lb-ft",
+      maxSpeed: "1030 knots",
+      cruiseSpeed: "675 knots",
+      ceiling: "50000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "66000 lbs",
+      emptyWeight: "32000 lbs",
+      length: "60.1 ft",
+      height: "16 ft",
+      wingspan: "44.9 ft",
+      range: "1275 nm",
+    },
+    description: "미 해군 항공모함의 주력 다목적 전투기입니다.",
+    history: "F-14 톰캣의 뒤를 이어 항모 타격단의 핵심 전력으로 활약하고 있습니다.",
+    variants: ["F/A-18E Single seat", "F/A-18F Two seat"]
+  },
+  {
+    id: "airbus-a320",
+    name: "A320neo",
+    manufacturer: "Airbus",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "현역",
+    statusKo: "상업 운항 중",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "27000 lb-ft",
+      maxSpeed: "470 knots",
+      cruiseSpeed: "450 knots",
+      ceiling: "39000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "174000 lbs",
+      emptyWeight: "97000 lbs",
+      length: "123.3 ft",
+      height: "38.7 ft",
+      wingspan: "117.5 ft",
+      range: "3400 nm",
+    },
+    description: "단거리 및 중거리 노선의 베스트셀러 여객기입니다.",
+    history: "플라이 바이 와이어 시스템을 여객기 최초로 도입하여 조종 편의성을 높였습니다.",
+    variants: ["A319neo", "A320neo", "A321neo"]
+  },
+  {
+    id: "curtiss-p40",
+    name: "P-40 Warhawk",
+    manufacturer: "Curtiss-Wright",
+    type: "Piston 엔진",
+    typeKo: "Piston 엔진 장착",
+    status: "박물관 보존",
+    statusKo: "역사적 기체",
+    specs: {
+      engineType: "Piston",
+      engineThrust: "정보 없음",
+      maxSpeed: "310 knots",
+      cruiseSpeed: "235 knots",
+      ceiling: "29000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "8500 lbs",
+      emptyWeight: "6000 lbs",
+      length: "31.7 ft",
+      height: "12.3 ft",
+      wingspan: "37.3 ft",
+      range: "650 nm",
+    },
+    description: "상어 이빨 패턴으로 유명한 제2차 세계 대전 전투기입니다.",
+    history: "플라잉 타이거즈 부대가 사용하여 유명해졌으며, 견고함이 특징입니다.",
+    variants: ["P-40B", "P-40E", "P-40N"]
+  },
+  {
+    id: "boeing-c17",
+    name: "C-17 Globemaster III",
+    manufacturer: "Boeing",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "현역",
+    statusKo: "운용 중",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "40000 lb-ft",
+      maxSpeed: "450 knots",
+      cruiseSpeed: "437 knots",
+      ceiling: "45000 ft",
+      takeoffRun: "7700 ft",
+      landingRoll: "3500 ft",
+      grossWeight: "585000 lbs",
+      emptyWeight: "282000 lbs",
+      length: "174 ft",
+      height: "55 ft",
+      wingspan: "170 ft",
+      range: "2400 nm",
+    },
+    description: "미 공군의 핵심 전략 및 전술 수송기입니다.",
+    history: "짧은 활주로에서도 이착륙이 가능하며 거대한 화물 운송 능력을 보유하고 있습니다.",
+    variants: ["C-17 ER"]
+  },
+  {
+    id: "grumman-f14",
+    name: "F-14 Tomcat",
+    manufacturer: "Grumman",
+    type: "Jet 엔진",
+    typeKo: "Jet 엔진 장착",
+    status: "이란에서만 운용 중",
+    statusKo: "미국 퇴역",
+    specs: {
+      engineType: "Jet",
+      engineThrust: "20900 lb-ft",
+      maxSpeed: "1350 knots",
+      cruiseSpeed: "500 knots",
+      ceiling: "50000 ft",
+      takeoffRun: "정보 없음",
+      landingRoll: "정보 없음",
+      grossWeight: "61000 lbs",
+      emptyWeight: "43700 lbs",
+      length: "62.7 ft",
+      height: "16 ft",
+      wingspan: "64.1 ft",
+      range: "1600 nm",
+    },
+    description: "영화 '탑건'으로 유명한 미 해군의 가변익 전투기입니다.",
+    history: "강력한 레이더와 피닉스 미사일로 함대 방공의 핵심 임무를 수행했습니다.",
+    variants: ["F-14A", "F-14B", "F-14D Super Tomcat"]
   }
 ];
 
-function mapToAircraft(apiData: any): Aircraft {
+async function getWikipediaImage(manufacturer: string, model: string): Promise<string | undefined> {
+  try {
+    const title = `${manufacturer} ${model}`;
+    const encodedTitle = encodeURIComponent(title);
+    const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodedTitle}`;
+
+    const response = await fetch(url);
+    if (!response.ok) return undefined;
+    
+    const data = await response.json();
+    return data.originalimage ? data.originalimage.source : (data.thumbnail ? data.thumbnail.source : undefined);
+  } catch (error) {
+    console.error("Wikipedia Image Fetch Error:", error);
+    return undefined;
+  }
+}
+
+async function mapToAircraft(apiData: any): Promise<Aircraft> {
   const name = apiData.model || "알 수 없음";
   const manufacturer = apiData.manufacturer || "알 수 없음";
   const id = `${manufacturer}-${name}`.toLowerCase().replace(/\s+/g, '-');
+  
+  const imageUrl = await getWikipediaImage(manufacturer, name);
 
   return {
     id,
+    imageUrl,
     name,
     manufacturer,
     type: apiData.engine_type ? `${apiData.engine_type} 엔진` : "항공기",
@@ -276,7 +539,9 @@ export async function searchAircraft(query: string): Promise<Aircraft[]> {
     }
 
     const data = await response.json();
-    return Array.isArray(data) ? data.map(mapToAircraft) : [];
+    if (!Array.isArray(data)) return [];
+    
+    return await Promise.all(data.map(mapToAircraft));
   } catch (error) {
     console.error("Error searching aircraft:", error);
     return MOCK_FALLBACK.filter(a => a.name.toLowerCase().includes(query.toLowerCase()));
@@ -293,7 +558,11 @@ export async function getRecommendedAircraft(): Promise<Aircraft[]> {
   const shuffle = (array: Aircraft[]) => [...array].sort(() => Math.random() - 0.5);
 
   if (!RAPIDAPI_KEY || RAPIDAPI_KEY === "") {
-    return shuffle(MOCK_FALLBACK).slice(0, 10);
+    const shuffled = shuffle(MOCK_FALLBACK).slice(0, 16);
+    return await Promise.all(shuffled.map(async (a) => ({
+      ...a,
+      imageUrl: await getWikipediaImage(a.manufacturer, a.name)
+    })));
   }
 
   // 더 풍부한 초기 목록을 위해 다양한 대표 모델 쿼리
@@ -314,6 +583,10 @@ export async function getRecommendedAircraft(): Promise<Aircraft[]> {
     // 무작위로 섞은 후 최대 20개 추출 (이상형 월드컵 등에서 활용)
     return shuffle(unique).slice(0, 20);
   } catch (error) {
-    return shuffle(MOCK_FALLBACK).slice(0, 10);
+    const shuffled = shuffle(MOCK_FALLBACK).slice(0, 10);
+    return await Promise.all(shuffled.map(async (a) => ({
+      ...a,
+      imageUrl: await getWikipediaImage(a.manufacturer, a.name)
+    })));
   }
 }

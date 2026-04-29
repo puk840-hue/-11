@@ -207,11 +207,20 @@ export default function App() {
                       <p className="text-slate-500 text-[10px] uppercase tracking-wider font-mono mt-1">{aircraft.type}</p>
                     </div>
 
-                    <div className="flex-1 flex items-center justify-center my-4 relative">
-                      <div className="w-full h-24 bg-gradient-to-r from-transparent via-cyan-500/5 to-transparent flex items-center justify-center relative">
-                        <div className="w-4/5 h-[1px] bg-cyan-400/30 blur-[1px]"></div>
-                        <Plane className="absolute text-cyan-400/10 w-16 h-16 rotate-[-15deg] group-hover:scale-110 transition-transform" />
-                      </div>
+                    <div className="flex-1 flex items-center justify-center my-4 relative overflow-hidden rounded-lg group-hover:shadow-[0_0_20px_rgba(34,211,238,0.1)] transition-all h-32 bg-slate-950">
+                      {aircraft.imageUrl ? (
+                        <img 
+                          src={aircraft.imageUrl} 
+                          alt={aircraft.name} 
+                          className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-700"
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-r from-transparent via-cyan-500/5 to-transparent flex items-center justify-center relative">
+                          <div className="w-4/5 h-[1px] bg-cyan-400/30 blur-[1px]"></div>
+                          <Plane className="absolute text-cyan-400/10 w-16 h-16 rotate-[-15deg] group-hover:scale-110 transition-transform" />
+                        </div>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 mt-auto">
@@ -354,6 +363,22 @@ export default function App() {
 
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_450px] gap-12">
               <div className="space-y-12">
+                <div className="relative aspect-video bg-slate-900 overflow-hidden rounded-3xl border border-slate-800">
+                  {selectedAircraft.imageUrl ? (
+                    <img 
+                      src={selectedAircraft.imageUrl} 
+                      alt={selectedAircraft.name} 
+                      className="w-full h-full object-cover shadow-2xl"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <Plane className="w-32 h-32 text-slate-800 rotate-[-15deg]" />
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#05070a] via-transparent to-transparent opacity-60" />
+                </div>
+
                 <header className="relative">
                   <div className="absolute -top-10 -left-10 text-[10rem] font-black opacity-[0.02] pointer-events-none italic select-none">DATA</div>
                   <div className="flex items-center gap-3 mb-4">

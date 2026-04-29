@@ -15,6 +15,7 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
   const [round, setRound] = useState(16);
   const [currentPairIndex, setCurrentPairIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const [champion, setChampion] = useState<Aircraft | null>(null);
   const [showArchive, setShowArchive] = useState(false);
 
@@ -23,18 +24,24 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
     setChampion(null);
     setWinners([]);
     setCurrentPairIndex(0);
+    setIsTransitioning(false);
     
-    // Get a larger pool
     const data = await getRecommendedAircraft();
-    
-    // Shuffle all available data
     const shuffled = [...data].sort(() => Math.random() - 0.5);
     
-    // Force 16 candidates for 16-round tournament
-    // If data is less than 16, it's already handled by the service providing fallback, 
-    // but we ensure we take exactly 16 here.
-    setCandidates(shuffled.slice(0, 16));
-    setRound(16);
+    // Determine round size based on available data (must be power of 2)
+    let initialRound = 16;
+    if (shuffled.length < 16) initialRound = 8;
+    if (shuffled.length < 8) initialRound = 4;
+    if (shuffled.length < 4) initialRound = 2;
+    if (shuffled.length < 2) {
+      // Fallback if somehow there's only 1 or 0
+      setIsLoading(false);
+      return;
+    }
+    
+    setCandidates(shuffled.slice(0, initialRound));
+    setRound(initialRound);
     setIsLoading(false);
   };
 
@@ -43,23 +50,30 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
   }, []);
 
   const handleSelect = (winner: Aircraft) => {
+    if (isTransitioning) return;
+
     const nextWinners = [...winners, winner];
     setWinners(nextWinners);
 
     if (currentPairIndex + 2 < candidates.length) {
+      // Next match in same round
       setCurrentPairIndex(currentPairIndex + 2);
     } else {
       // Round completed
       if (nextWinners.length === 1 && round === 2) {
-        // We have a final champion
+        // Final champion
         setChampion(winner);
         onWin(winner);
       } else {
-        // Move to next round
-        setCandidates(nextWinners);
-        setWinners([]);
-        setRound(round / 2);
-        setCurrentPairIndex(0);
+        // Show transition to next round
+        setIsTransitioning(true);
+        setTimeout(() => {
+          setCandidates(nextWinners);
+          setWinners([]);
+          setRound(round / 2);
+          setCurrentPairIndex(0);
+          setIsTransitioning(false);
+        }, 1500);
       }
     }
   };
@@ -136,11 +150,21 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
           <h2 className="text-6xl font-black italic uppercase tracking-tighter text-white mb-2">Final Winner</h2>
           <p className="text-amber-400 font-mono text-sm uppercase tracking-widest mb-12">당신이 선택한 최고의 항공기</p>
           
-          <div className="bg-[#0a0f1d] border-2 border-amber-400 p-12 rounded-3xl mb-12 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-amber-400/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="text-sm font-bold text-slate-500 uppercase tracking-widest">{champion.manufacturer}</span>
-            <h3 className="text-5xl font-black italic text-white mt-2 uppercase">{champion.name}</h3>
-            <p className="mt-6 text-slate-400 max-w-lg mx-auto leading-relaxed">{champion.description}</p>
+          <div className="bg-[#0a0f1d] border-2 border-amber-400 p-12 rounded-3xl mb-12 relative overflow-hidden group min-h-[400px] flex flex-col justify-end">
+            {champion.imageUrl && (
+              <img 
+                src={champion.imageUrl} 
+                alt={champion.name} 
+                className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-40 transition-opacity duration-700"
+                referrerPolicy="no-referrer"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f1d] via-[#0a0f1d]/40 to-transparent z-10" />
+            <div className="relative z-20">
+              <span className="text-sm font-bold text-slate-500 uppercase tracking-widest">{champion.manufacturer}</span>
+              <h3 className="text-5xl font-black italic text-white mt-2 uppercase">{champion.name}</h3>
+              <p className="mt-6 text-slate-400 max-w-lg mx-auto leading-relaxed">{champion.description}</p>
+            </div>
           </div>
           
           <div className="flex gap-4 justify-center">
@@ -185,6 +209,27 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+        <AnimatePresence>
+          {isTransitioning && (
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xl rounded-3xl"
+            >
+              <motion.div 
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="text-center"
+              >
+                <Trophy className="w-20 h-20 text-amber-400 mx-auto mb-6" />
+                <h3 className="text-5xl font-black italic text-white uppercase tracking-tighter">Round Completed</h3>
+                <p className="text-cyan-400 font-mono text-sm uppercase tracking-widest mt-4">준준결승 또는 다음 라운드로 진출합니다</p>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none hidden md:block">
           <div className="w-16 h-16 bg-white rotate-45 flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)]">
             <Swords className="w-8 h-8 text-black -rotate-45" />
@@ -203,8 +248,19 @@ export const WorldCupView: React.FC<WorldCupViewProps> = ({ onWin, archive }) =>
             >
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />
               
-              <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:scale-110 group-hover:opacity-10 transition-all duration-700">
-                <Plane className="w-64 h-64 text-slate-800 -rotate-12" />
+              <div className="absolute inset-0 z-0">
+                {aircraft.imageUrl ? (
+                  <img 
+                    src={aircraft.imageUrl} 
+                    alt={aircraft.name} 
+                    className="w-full h-full object-cover opacity-30 group-hover:opacity-50 group-hover:scale-110 transition-all duration-700"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:scale-110 group-hover:opacity-10 transition-all duration-700">
+                    <Plane className="w-64 h-64 text-slate-800 -rotate-12" />
+                  </div>
+                )}
               </div>
 
               <div className="absolute bottom-0 left-0 right-0 p-12 z-20">
