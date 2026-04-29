@@ -1,0 +1,6 @@
+{
+  "name": "AeroPedia AI",
+  "description": "An AI-powered aircraft encyclopedia featuring technical specifications, comparison tools, and detailed history of various aircraft.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["AI Data Retrieval", "Aircraft Comparison", "Technical Specifications"]
+}
